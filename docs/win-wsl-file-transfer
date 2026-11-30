@@ -1,0 +1,47 @@
+# Windows ⇄ WSL File Transfer
+
+## Paths
+
+- Windows files from Linux: `/mnt/c/Users/AMONU/`
+- Linux files from Windows: `\\wsl$\Ubuntu\home\amonu`
+
+## Copy a folder
+
+```bash
+# Windows -> Linux
+rsync -av --exclude node_modules /mnt/c/Users/AMONU/Documents/proj/ ~/proj/
+
+# Linux -> Windows
+rsync -av --exclude node_modules ~/proj/ /mnt/c/Users/AMONU/Documents/proj/
+```
+
+## Copy a file
+
+```bash
+cp /mnt/c/Users/AMONU/Downloads/file.pdf ~/     # Windows -> Linux
+cp ~/file.txt /mnt/c/Users/AMONU/Documents/     # Linux -> Windows
+```
+
+## Move instead of copy
+
+Use `mv` in place of `cp`.
+
+## Preview first (dry run)
+
+```bash
+rsync -avn <source>/ <dest>/
+```
+
+## Open in Explorer
+
+```bash
+explorer.exe .
+```
+
+## Rules
+
+- Trailing `/` on the source copies its contents. Without it, you get a nested folder.
+- rsync merges into an existing destination. Run `ls <dest>` first.
+- Quote paths with spaces: `"/mnt/c/My Files/a.txt"`
+- Never copy `node_modules`. Reinstall with `npm install` on the target.
+- Keep one working copy of a repo (Linux), not two.

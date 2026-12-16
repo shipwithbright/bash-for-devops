@@ -1,22 +1,29 @@
+
 name: Bash CI Pipeline
 
-# Triggers the workflow on pushes or pull requests to the main branch
+# Trigger workflow on pushes and pull requests to main
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
 
 jobs:
   lint-and-test:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Downloads your repository code onto the GitHub runner
+      # 1. Checkout repository
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2. Finds all .sh files and checks them with ShellCheck
+      # 2. Install ShellCheck
+      - name: Install ShellCheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck
+
+      # 3. Run ShellCheck
       - name: Run ShellCheck on Bash scripts
         run: |
           find . -type f -name "*.sh" -exec shellcheck {} +

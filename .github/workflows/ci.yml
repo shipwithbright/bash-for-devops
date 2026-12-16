@@ -23,3 +23,31 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y shellcheck
 
+      - name: Verify ShellCheck Installlation
+        run: shellcheck --version
+      - name: Find Bash Scripts
+        id: scripts
+        run: |
+        find . -type f -name "*.sh" \
+        -not -path "./.git/*" > scripts.txt
+
+          if [ ! -s scripts.txt ]; then
+            echo "No Bash scripts found in repository."
+            exit 0
+          fi
+
+          echo "Found Bash scripts:"
+          cat scripts.txt
+
+      - name: Run ShellCheck
+        run: |
+          if [ -s scripts.txt ]; then
+            while IFS= read -r file; do
+              echo "Checking $file"
+              shellcheck "$file"
+            done < scripts.txt
+          fi
+
+      - name: Pipeline Complete
+        run: echo "Bash CI Pipeline completed successfully!"
+

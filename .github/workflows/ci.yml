@@ -1,35 +1,37 @@
 
 name: Bash CI Pipeline
 
-# Trigger workflow on pushes and pull requests to main
 on:
   push:
-    branches: ["main"]
+    branches:
+      - main
   pull_request:
-    branches: ["main"]
+    branches:
+      - main
+  workflow_dispatch:
 
 jobs:
-  lint-and-test:
+  bash-check:
+    name: Validate Bash Scripts
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Checkout repository
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      # 2. Install ShellCheck
       - name: Install ShellCheck
         run: |
           sudo apt-get update
           sudo apt-get install -y shellcheck
 
-      - name: Verify ShellCheck Installlation
+      - name: Verify ShellCheck Installation
         run: shellcheck --version
+
       - name: Find Bash Scripts
         id: scripts
         run: |
-        find . -type f -name "*.sh" \
-        -not -path "./.git/*" > scripts.txt
+          find . -type f -name "*.sh" \
+            -not -path "./.git/*" > scripts.txt
 
           if [ ! -s scripts.txt ]; then
             echo "No Bash scripts found in repository."
@@ -50,4 +52,3 @@ jobs:
 
       - name: Pipeline Complete
         run: echo "Bash CI Pipeline completed successfully!"
-
